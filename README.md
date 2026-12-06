@@ -1,49 +1,54 @@
 # LibraryDesk Pro
 
-A Flask + SQLite library management system with an administrative dashboard, catalogue management, student records, book circulation, overdue tracking and CSV exports.
+A Flask + SQLite library management web app for an academic software engineering project.
 
 ## Features
-- Admin login and session management
-- Analytics dashboard with catalogue, member, circulation and overdue metrics
-- Book catalogue with add, edit, search, category filtering and stock tracking
-- Student directory with registration, editing and search
-- Issue and return workflows with duplicate-issue prevention
-- 14-day loan period and late fine calculation at ₹5/day
-- Maximum of 3 active loans per student
+- Admin sign-in with hashed password storage
+- Responsive dashboard with book, student, loan, overdue and low-stock metrics
+- Book catalogue: add, edit, search, category filter and delete safeguards
+- Student directory: register, edit, search and delete safeguards
+- Issue and return workflow with duplicate active-issue prevention
+- 14-day loan period, ₹5/day overdue fine and maximum 3 active books per student
 - Active, overdue, returned and all-transaction views
-- CSV exports for books and transactions
-- Responsive layout for desktop and mobile
+- CSV exports for books, students and transactions
+- SQLite database created automatically with sample data
 
-## Requirements
-- Python 3.10+
-- pip
+## Run locally (macOS / Linux)
+Python 3.10 or newer is recommended.
 
-## Run locally on macOS
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
 ```
-Open http://127.0.0.1:5000 in your browser.
+
+Open http://127.0.0.1:5000
 
 ## Demo login
 - Username: `admin`
 - Password: `admin123`
 
-Change the demo password before sharing the app. Set a strong secret key before deployment:
+This is a demo login for local evaluation. Change the password before sharing the application.
+
+## Configuration
+Set a unique secret key before deployment:
+
 ```bash
 export SECRET_KEY="replace-with-a-long-random-secret"
 ```
 
-## Database
-The SQLite database is created automatically when the app starts. Local database files are excluded from Git to avoid publishing local/sample records.
+For local development, Flask debug mode is enabled by default. Disable it outside local development:
 
-## Project structure
-- `app.py` – Flask routes, authentication, database setup and business logic
-- `templates/` – Jinja2 page templates
-- `static/style.css` – responsive UI styles
-- `requirements.txt` – Python dependencies
+```bash
+export FLASK_DEBUG=0
+```
 
-## Note
-This is an academic demonstration project, not a production-hardened service. Run with Flask debug mode disabled outside local development.
+Optionally set `DATABASE_PATH` to choose a custom SQLite database location.
+
+## Project files
+- `app.py` — Flask routes, database setup, authentication and library workflows
+- `requirements.txt` — Python dependencies
+- `.gitignore` — ignores local database, environment and cache files
+
+The local `library.db` is intentionally not committed, so personal/sample records are not published to GitHub.
