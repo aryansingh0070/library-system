@@ -19,6 +19,7 @@ app.config.update(
     SECRET_KEY=os.environ.get("SECRET_KEY", "dev-only-change-this-secret"),
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("COOKIE_SECURE", "0") == "1",
     PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
 )
 
@@ -416,6 +417,12 @@ def export_csv(kind):
 def not_found(_):
     return "<h1>404</h1><p>Page not found.</p><a href='/'>Return to dashboard</a>", 404
 
+# Initialise database schema for local runs and Gunicorn workers.
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=os.environ.get("FLASK_DEBUG", "1") == "1")
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "5000")),
+        debug=os.environ.get("FLASK_DEBUG", "1") == "1",
+    )
